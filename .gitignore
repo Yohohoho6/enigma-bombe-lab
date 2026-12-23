@@ -1,0 +1,6 @@
+node_modules
+dist
+.stitch/
+.agents/mcp_config.json
+.DS_Store
+*.local
