@@ -17,7 +17,10 @@ export function BombeStopsPanel({
     selectedStopIndex !== null ? (stops[selectedStopIndex] ?? null) : (stops[0] ?? null);
 
   return (
-    <article className="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+    <article
+      data-tour="bombe-stops"
+      className="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md"
+    >
       <header className="flex items-center justify-between gap-gutter-sm">
         <div>
           <h2 className="font-title text-title-lg text-on-surface">Bombe Stops Found</h2>
@@ -73,6 +76,7 @@ export function BombeStopsPanel({
                   </span>
                   <button
                     type="button"
+                    data-tour={idx === 0 ? 'verify-first-stop' : undefined}
                     onClick={() => onVerifyStopInEnigma(stop)}
                     className="shrink-0 px-gutter-sm py-0.5 rounded bg-primary text-on-primary hover:bg-primary-container font-label text-label-sm transition-colors duration-state-change"
                   >

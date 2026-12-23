@@ -6,7 +6,10 @@ interface KeyboardProps {
 
 export function Keyboard({ onPressKey }: KeyboardProps) {
   return (
-    <div className="bg-surface-container rounded-lg p-gutter-md border border-outline-variant flex flex-col gap-gutter-sm">
+    <div
+      data-tour="enigma-keyboard"
+      className="bg-surface-container rounded-lg p-gutter-md border border-outline-variant flex flex-col gap-gutter-sm"
+    >
       <span className="font-label text-label-sm text-on-surface-variant">Keyboard Input</span>
       <div className="flex flex-col items-center gap-gutter-sm">
         {QWERTZ_ROWS.map((row, rowIdx) => (

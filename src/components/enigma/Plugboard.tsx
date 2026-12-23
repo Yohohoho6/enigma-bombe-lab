@@ -25,7 +25,10 @@ export function Plugboard({
   }
 
   return (
-    <div className="bg-surface-container rounded-lg p-gutter-md border border-outline-variant flex flex-col gap-gutter-sm">
+    <div
+      data-tour="enigma-plugboard"
+      className="bg-surface-container rounded-lg p-gutter-md border border-outline-variant flex flex-col gap-gutter-sm"
+    >
       <div className="flex items-center justify-between gap-gutter-sm">
         <div>
           <span className="font-label text-label-sm text-on-surface">

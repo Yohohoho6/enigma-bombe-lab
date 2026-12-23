@@ -27,7 +27,7 @@ export function RotorBank({
   const slots: readonly (0 | 1 | 2)[] = [0, 1, 2];
 
   return (
-    <div className="flex flex-col gap-gutter-sm">
+    <div data-tour="enigma-rotors" className="flex flex-col gap-gutter-sm">
       <div className="flex flex-wrap items-center justify-between gap-gutter-xs">
         <span className="font-label text-label-sm text-on-surface-variant">
           Rotor Assembly (Left · Middle · Right)
@@ -73,6 +73,7 @@ export function RotorBank({
 
               <button
                 type="button"
+                data-tour={`rotor-step-up-${slot}`}
                 aria-label={`Step ${SLOT_LABELS[slot]} rotor forward`}
                 onClick={() => onStepRotor(slot, 1)}
                 className="w-full py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant hover:bg-surface-variant flex items-center justify-center text-on-surface transition-colors duration-state-change"

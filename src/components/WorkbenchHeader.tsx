@@ -7,6 +7,7 @@ interface WorkbenchHeaderProps {
   statusValue: string;
   resetLabel: string;
   onReset: () => void;
+  onOpenGuide: () => void;
 }
 
 const VIEW_META: Record<
@@ -43,6 +44,7 @@ export function WorkbenchHeader({
   statusValue,
   resetLabel,
   onReset,
+  onOpenGuide,
 }: WorkbenchHeaderProps) {
   const meta = VIEW_META[activeView];
 
@@ -71,6 +73,7 @@ export function WorkbenchHeader({
               <button
                 key={tab.id}
                 type="button"
+                data-tour={`nav-${tab.id}`}
                 aria-current={isActive ? 'page' : undefined}
                 onClick={() => onSelectView(tab.id)}
                 className={
@@ -85,11 +88,22 @@ export function WorkbenchHeader({
           })}
         </nav>
 
-        <div className="flex items-center gap-gutter-md">
+        <div className="flex flex-wrap items-center gap-gutter-sm">
           <div className="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg bg-surface-container-lowest border border-outline-variant">
             <span className="font-label text-label-sm text-on-surface-variant">{statusLabel}</span>
             <span className="font-mono text-mono-md text-primary tabular-nums">{statusValue}</span>
           </div>
+
+          <button
+            type="button"
+            onClick={onOpenGuide}
+            className="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-secondary-container text-on-secondary-container border border-secondary hover:opacity-90 transition-opacity duration-state-change"
+          >
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              help_outline
+            </span>
+            <span className="font-label text-label-lg">How to Use</span>
+          </button>
 
           <button
             type="button"

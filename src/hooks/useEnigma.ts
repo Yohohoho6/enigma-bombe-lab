@@ -239,6 +239,60 @@ export function useEnigma(isActiveView: boolean) {
     setPlugError(null);
   }, []);
 
+  const applyPlugboardPairs = useCallback((pairs: PlugboardPair[]) => {
+    const validation = validatePlugboardPairs(pairs);
+    if (!validation.valid) {
+      setPlugError(validation.error);
+      return;
+    }
+    setPlugboardPairs([...pairs]);
+    setPendingPlug(null);
+    setPlugError(null);
+  }, []);
+
+  const runDemoTyping = useCallback((word: string) => {
+    const clean = word.toUpperCase().replace(/[^A-Z]/g, '');
+    if (!clean) return;
+    const baseOrder: RotorTriple = ['I', 'II', 'III'];
+    const baseRings: PositionTriple = [0, 0, 0];
+    const baseStart: PositionTriple = [0, 0, 0];
+    const result = encryptText(clean, {
+      rotorOrder: baseOrder,
+      ringSettings: baseRings,
+      positions: baseStart,
+      reflector: 'UKW-B',
+      plugboardPairs: [],
+      nonAlphaMode: 'ignore',
+    });
+
+    setRotorOrderState(baseOrder);
+    setRingSettingsState(baseRings);
+    setInitialPositions(baseStart);
+    setPositions(result.finalPositions);
+    setReflector('UKW-B');
+    setPlugboardPairs([]);
+    setPendingPlug(null);
+    setPlugError(null);
+    setTapeIn(clean);
+    setTapeOut(result.output);
+    setVerifiedStopBanner(null);
+
+    const newEntries: EnigmaHistoryEntry[] = [...result.traces]
+      .reverse()
+      .map((trace) => ({
+        id: historyCounterRef.current++,
+        input: trace.input,
+        output: trace.output,
+        rotorBefore: positionsToKey(trace.positionsBefore),
+        rotorAfter: positionsToKey(trace.positionsAfter),
+      }));
+    setHistory(newEntries);
+
+    const latest = result.traces[result.traces.length - 1] ?? null;
+    setLastTrace(latest);
+    setActiveLamp(latest ? latest.output : null);
+  }, []);
+
   const clearTape = useCallback(() => {
     setTapeIn('');
     setTapeOut('');
@@ -400,6 +454,8 @@ export function useEnigma(isActiveView: boolean) {
     togglePlugLetter,
     removePlugPair,
     clearPlugboard,
+    applyPlugboardPairs,
+    runDemoTyping,
     clearTape,
     resetToInitial,
     resetMachine,

@@ -35,7 +35,10 @@ export function SignalPathTrace({ trace }: SignalPathTraceProps) {
         ];
 
   return (
-    <article className="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+    <article
+      data-tour="enigma-signal"
+      className="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm"
+    >
       <div className="flex items-center justify-between gap-gutter-sm">
         <h2 className="font-title text-title-lg text-on-surface">Live Signal Path Trace</h2>
         <span className="font-mono text-mono-sm text-on-surface-variant">

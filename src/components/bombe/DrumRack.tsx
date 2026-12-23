@@ -80,7 +80,10 @@ export function DrumRack({
 
   return (
     <section className="lg:col-span-5 flex flex-col gap-gutter-md">
-      <article className="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+      <article
+        data-tour="bombe-rack"
+        className="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md"
+      >
         <header className="flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-md">
           <div>
             <h2 className="font-headline text-headline-md text-on-surface">
@@ -241,6 +244,7 @@ export function DrumRack({
 
           <button
             type="button"
+            data-tour="bombe-run-btn"
             onClick={onStart}
             className="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change"
           >

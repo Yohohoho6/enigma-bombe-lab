@@ -97,7 +97,10 @@ export function InterceptDossier({
         </div>
       </section>
 
-      <section className="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+      <section
+        data-tour="enigma-batch"
+        className="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm"
+      >
         <h2 className="font-title text-title-md text-on-surface">Batch Encrypt / Decrypt</h2>
         <p className="font-body text-body-md text-on-surface-variant">
           Encrypt plaintext or decrypt ciphertext from the initial rotor key, then send to
@@ -149,6 +152,7 @@ export function InterceptDossier({
 
         <button
           type="button"
+          data-tour="batch-encrypt-btn"
           onClick={onRunBatch}
           className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-xs rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change font-label text-label-lg"
         >
@@ -172,10 +176,11 @@ export function InterceptDossier({
             </p>
             <button
               type="button"
+              data-tour="send-to-christopher-btn"
               onClick={() =>
                 onSendToChristopher(
                   batchOutput,
-                  batchInput.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 16),
+                  batchInput.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 20),
                 )
               }
               className="mt-1 w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container border border-outline-variant hover:bg-surface-variant font-label text-label-sm text-on-surface transition-colors duration-state-change"

@@ -6,7 +6,10 @@ interface LampboardProps {
 
 export function Lampboard({ activeLamp }: LampboardProps) {
   return (
-    <div className="bg-inverse-surface rounded-lg p-gutter-md flex flex-col gap-gutter-sm border border-outline">
+    <div
+      data-tour="enigma-lampboard"
+      className="bg-inverse-surface rounded-lg p-gutter-md flex flex-col gap-gutter-sm border border-outline"
+    >
       <div className="flex items-center justify-between">
         <span className="font-label text-label-sm text-inverse-on-surface">Lampboard Output</span>
         <span className="font-mono text-mono-sm text-inverse-primary">
